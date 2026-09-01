@@ -38,6 +38,7 @@ header.site{border-bottom:1px solid var(--line);background:rgba(10,6,32,.6);back
 .nav a.back{color:var(--purple-lit);text-decoration:none;font-size:.9rem}
 .nav a.back:hover{color:#FFF}
 main{padding:60px 0 90px}
+.mono{font-family:var(--mono);font-size:.92em}
 h1{font-family:var(--serif);font-weight:600;font-size:clamp(1.9rem,4.4vw,2.5rem);color:#FFF;
   letter-spacing:-.018em;margin-bottom:.35rem}
 .updated{color:var(--faint);font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;margin-bottom:2.4rem}
@@ -82,7 +83,7 @@ footer a:hover{color:var(--purple-lit)}
 <main>
   <div class="wrap">
     <h1>Privacy Policy</h1>
-    <p class="updated">Lumis: Student Planner &middot; Coral Code &middot; Last updated July 26, 2026</p>
+    <p class="updated">Lumis: Student Planner &middot; Coral Code &middot; Last updated September 1, 2026</p>
 
     <p>Lumis is built by two students, and we treat your data the way we'd want ours treated: we collect what the app needs to work, we don't sell it, and you can delete it.</p>
 
@@ -98,19 +99,35 @@ footer a:hover{color:var(--purple-lit)}
     <p>If you join the waitlist at lumisapp.org, we store the email address you enter, the school name if you provide one, whether you asked for a TestFlight beta invite, and the date you signed up. We also store a one-way hash of your IP address, which we use only to stop the form being spammed &mdash; it isn't used to identify you.</p>
     <p>We use waitlist entries for one thing: emailing you about the Lumis beta and launch. It is not a marketing list we sell, rent, or share, and it isn't connected to an app account unless you create one. Ask us at <a href="mailto:privacy@lumisapp.org">privacy@lumisapp.org</a> and we'll delete your entry &mdash; no account needed.</p>
 
-    <h2>How your content is processed</h2>
-    <p>When you upload a syllabus or generate study materials, that content is sent to our server and processed by an AI model provider (currently OpenAI) to produce your results. Content is used to serve <em>you</em> &mdash; it is not used to train models by us, and we do not sell or share it for advertising.</p>
+    <h2>How your content is processed, and who receives it</h2>
+    <p><strong>Lumis sends the text of your course materials to OpenAI.</strong> When you upload a syllabus or generate study materials, the text is sent from your device to our server, and our server sends it to <strong>OpenAI</strong> (model <span class="mono">gpt-4o-mini</span>), which produces the result you asked for. This is the only third party that receives your course content.</p>
+    <p>What is sent to OpenAI:</p>
+    <ul>
+      <li>The text of syllabi and course documents you upload</li>
+      <li>Your course names, assignment names, and due dates</li>
+      <li>The questions you type into the Lumis AI assistant</li>
+    </ul>
+    <p>What is <em>not</em> sent to OpenAI: your name, your email address, your password, your grades or GPA, your private notes, and your study-timer history. Images are never uploaded &mdash; a photographed syllabus is read into text on your device first, and only that text leaves your phone.</p>
+    <p>OpenAI processes this content solely to return your result. Under our agreement with OpenAI, submitted content is not used to train their models, and OpenAI is contractually required to provide protection of your data at least equivalent to that described in this policy. We do not sell or share your content for advertising.</p>
+    <p><strong>You are asked before any of this happens.</strong> The first time you open Lumis, the app explains what is sent and who receives it, and asks permission. If you decline, the AI features are unavailable and nothing is transmitted. You can change your answer at any time in <em>Profile &rarr; AI &amp; Privacy</em>.</p>
 
-    <h2>Service providers</h2>
-    <p>We use a small number of infrastructure providers to run Lumis: <strong>Vercel</strong> (application hosting), <strong>Supabase</strong> (database for accounts, usage data, and waitlist entries), and <strong>OpenAI</strong> (AI processing of content you submit). Each receives only what's needed to provide its function.</p>
+    <h2>Course Intelligence</h2>
+    <p>Course Intelligence is a separate, <strong>opt-in</strong> feature. It is off unless you turn it on, and turning it off stops it immediately.</p>
+    <p>When it is on, the documents you upload are stored on our server in full &mdash; up to 60,000 characters of the original text per document, kept for as long as your account exists. Each document is also summarised by OpenAI into a short, course-level description (typical workload, exam timing, recurring topics). That summary is merged with summaries from other students taking the same course, at the same school, with the same instructor.</p>
+    <p>Courses are grouped using the school name you entered when you signed up, or, if you did not enter one, the domain of your email address. The merged summary contains no names, no email addresses, and nothing identifying who contributed to it.</p>
+    <p>Two things you should know before turning it on:</p>
+    <ul>
+      <li>Your uploaded documents are <strong>stored</strong>, not only processed in passing.</li>
+      <li>If you delete your account, your stored documents are deleted with it, but the merged course-level summary is not. Once summaries from several students are combined, one person's contribution cannot be separated back out. That merged summary contains nothing personal to you.</li>
+    </ul>
 
     <h2>Payments</h2>
     <p>Premium subscriptions are handled entirely by Apple through the App Store. We never see your payment details.</p>
 
-    <div class="note"><p><strong>Deleting your data:</strong> you can delete your account and associated server data from within the app, or by emailing <a href="mailto:privacy@lumisapp.org">privacy@lumisapp.org</a> from your account email. Deleting the app from your phone removes all on-device course data.</p></div>
+    <div class="note"><p><strong>Deleting your data:</strong> you can delete your account and associated server data &mdash; including any documents stored through Course Intelligence &mdash; from within the app at <em>Profile &rarr; Delete Account</em>, or by emailing <a href="mailto:privacy@lumisapp.org">privacy@lumisapp.org</a> from your account email. Deleting the app from your phone removes all on-device course data. The only thing retained is the merged, anonymous course summary described under Course Intelligence.</p></div>
 
     <h2>Data retention &amp; security</h2>
-    <p>Account and usage data are kept while your account is active and deleted on request. Waitlist entries are kept until launch or until you ask us to remove them. Passwords are stored only as salted hashes, and connections to our servers are encrypted in transit.</p>
+    <p>Account and usage data are kept while your account is active and deleted on request. Documents stored through Course Intelligence are kept while your account is active and deleted with it; the merged, anonymous course summaries described above are retained. Waitlist entries are kept until launch or until you ask us to remove them. Passwords are stored only as salted hashes, and connections to our servers are encrypted in transit.</p>
 
     <h2>Children</h2>
     <p>Lumis is intended for college and high-school students aged 13 and up and is not directed at children under 13.</p>
